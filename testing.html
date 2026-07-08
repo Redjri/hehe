@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<title>Verification</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"JetBrains Mono", monospace;
+}
+
+body{
+
+background:#090b10;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+transition:1s;
+
+}
+
+body::before{
+
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+
+background:
+linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+
+background-size:40px 40px;
+
+opacity:.5;
+
+}
+
+.card{
+
+position:relative;
+
+z-index:2;
+
+width:430px;
+
+padding:35px;
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:18px;
+
+box-shadow:0 0 40px rgba(0,0,0,.5);
+
+}
+
+.status{
+
+color:#8b8b8b;
+font-size:12px;
+margin-bottom:18px;
+
+}
+
+h2{
+
+font-size:18px;
+margin-bottom:12px;
+letter-spacing:2px;
+
+}
+
+.desc{
+
+color:#bbb;
+line-height:1.6;
+margin-bottom:25px;
+
+}
+
+button{
+
+width:100%;
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+background:#7b5cff;
+
+color:white;
+
+font-size:15px;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+button:hover{
+
+transform:translateY(-2px);
+box-shadow:0 0 20px #7b5cff;
+
+}
+
+.progress{
+
+margin-top:20px;
+height:8px;
+background:#222;
+border-radius:20px;
+overflow:hidden;
+
+}
+
+.bar{
+
+height:100%;
+width:0%;
+background:#7b5cff;
+transition:.35s;
+
+}
+
+#terminal{
+
+margin-top:20px;
+
+font-size:13px;
+
+color:#7dffb3;
+
+min-height:90px;
+
+white-space:pre-line;
+
+}
+
+#result{
+
+display:none;
+
+text-align:center;
+
+margin-top:20px;
+
+animation:fade .8s;
+
+}
+
+#result h1{
+
+font-size:26px;
+margin-bottom:10px;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:scale(.8);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+
+}
+
+.glitch{
+
+animation:glitch .12s infinite;
+
+}
+
+@keyframes glitch{
+
+0%{transform:translate(2px);}
+50%{transform:translate(-2px);}
+100%{transform:translate(2px);}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="status">
+STATUS : Menunggu
+</div>
+
+<h2>Verifikasi Orang Imut</h2>
+
+<p class="desc">
+Cuma orang imut yang bisa mencet tombol ini
+</p>
+
+<button id="btn">
+Pencet
+</button>
+
+<div class="progress">
+
+<div class="bar" id="bar"></div>
+
+</div>
+
+<div id="terminal"></div>
+
+<div id="result">
+
+<h1>(˶ᵔ ᵕ ᵔ˶)</h1>
+
+<p style="font-size:20px;">
+Ngapain dipencet kalau kau dah imut 💖
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+let click=0;
+
+const total=10;
+
+const logs=[
+
+"> Initializing...",
+"> Reading identity...",
+"> Checking profile...",
+"> Searching database...",
+"> Looking for flaws...",
+"> No flaws found.",
+"> Running advanced scan...",
+"> Still no flaws found.",
+"> Result confirmed.",
+"> Access Granted."
+
+];
+
+const btn=document.getElementById("btn");
+const bar=document.getElementById("bar");
+const terminal=document.getElementById("terminal");
+
+btn.onclick=()=>{
+
+if(click>=total)return;
+
+terminal.innerHTML+=logs[click]+"\n";
+
+click++;
+
+bar.style.width=(click/total*100)+"%";
+
+if(click==9){
+
+document.body.classList.add("glitch");
+
+setTimeout(()=>{
+document.body.classList.remove("glitch");
+},700);
+
+}
+
+if(click==total){
+
+btn.style.display="none";
+
+setTimeout(()=>{
+
+document.body.style.background="linear-gradient(135deg,#ffb7d5,#ffdff0)";
+
+document.querySelector(".card").style.background="rgba(255,255,255,.7)";
+document.querySelector(".card").style.color="#222";
+
+terminal.style.display="none";
+
+document.querySelector(".progress").style.display="none";
+
+document.querySelector(".status").innerHTML="STATUS : VERIFIED";
+
+document.querySelector(".desc").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+},900);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
